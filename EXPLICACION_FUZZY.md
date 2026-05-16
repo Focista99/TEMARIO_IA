@@ -5,10 +5,6 @@
 
 ---
 
-## ⚠️ Aviso previo: el código tiene bugs
-
-Antes de empezar la explicación, es importante saber que **este código tiene varios errores** que impedirían que funcione tal como está. Los iré señalando a lo largo del documento y los resumo todos al final. Esto es muy común en código de aprendizaje o en borradores, y entender los errores también es parte del aprendizaje.
-
 ---
 
 ## 1. Explicación general
@@ -136,8 +132,6 @@ np.arange(0, 11, 1)  →  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 Esto define el **universo de discurso**: los valores posibles que puede tomar cada variable. `quality` y `service` van de 0 a 10; `tip` va de 0 a 25.
 
-> **Bug aquí:** En las líneas 11 y 12, el código original dice `np.arrange` (con una "r" de más). La función correcta es `np.arange`. Es un error tipográfico que hace que el programa falle.
-
 #### Sub-bloque 3b — Funciones de membresía automáticas (líneas 16–17)
 
 ```python
@@ -215,13 +209,9 @@ self.ctrl = ctrl.ControlSystem([rule1, rule2, rule3])
 
 **`ctrl.ControlSystem([...])`:** Agrupa todas las reglas en un sistema de control listo para usarse.
 
-> **Bug aquí:** El operador `or` de Python no funciona con objetos difusos. Hay que usar el operador `|` (pipe/barra vertical). También hay un error tipográfico: `"avarage"` debería ser `"average"`.
-
 ---
 
 ### Bloque 4 — Método `calculate_tip` (líneas 31–48)
-
-> **Bug de indentación:** Este método y el siguiente (`visualize`) están escritos fuera de la clase. En Python, la indentación define si algo pertenece a una clase. Al no tener sangría, Python los trata como funciones sueltas, no como métodos de `TipCalculator`.
 
 ```python
 def calculate_tip(self, service_quality, food_quality):
@@ -236,10 +226,10 @@ def calculate_tip(self, service_quality, food_quality):
 
 **Línea por línea:**
 
-- `sim = ctrl.ControlSystem(self.ctrl)` — Crea una simulación a partir del sistema de reglas. *(Bug: debería ser `ctrl.ControlSystemSimulation(self.ctrl)`)*
+- `sim = ctrl.ControlSystemSimulation(self.ctrl)` — Crea una simulación a partir del sistema de reglas.
 - `sim.input["quality"] = food_quality` — Le dice al sistema: "la calidad de la comida es este número".
 - `sim.compute()` — Ejecuta el motor difuso: aplica las reglas y calcula la salida.
-- `return sim.output("tip")` — Devuelve el resultado. *(Bug: debería ser `sim.output["tip"]` con corchetes, no paréntesis)*
+- `return sim.output["tip"]` — Devuelve el resultado (con corchetes, porque `output` es un diccionario).
 
 ---
 
@@ -470,17 +460,6 @@ Crea un triángulo sobre los números del universo:
 
 ## 9. Errores comunes
 
-### Errores que ya están en el código
-
-| Línea | Error | Corrección |
-|---|---|---|
-| 11, 12 | `np.arrange` | `np.arange` (sin la "r" extra) |
-| 25, 27 | `or` con objetos difusos | Usar `\|` en su lugar |
-| 26 | `"avarage"` (typo) | `"average"` |
-| 31, 50 | Métodos fuera de la clase (indentación incorrecta) | Añadir 4 espacios de sangría |
-| 42 | `ctrl.ControlSystem(self.ctrl)` | `ctrl.ControlSystemSimulation(self.ctrl)` |
-| 48 | `sim.output("tip")` con paréntesis | `sim.output["tip"]` con corchetes |
-
 ### Errores que podrías cometer si modificas el código
 
 1. **Cambiar los nombres de categorías sin actualizar las reglas.** Si renombras `"poor"` a `"malo"` en `automf`, tienes que actualizarlo en todas las reglas también.
@@ -507,7 +486,7 @@ Crea un triángulo sobre los números del universo:
 >
 > **Lo más importante:** las reglas son el corazón. Todo lo demás es infraestructura matemática para que esas reglas funcionen con valores imprecisos.
 >
-> **El código tiene bugs** (typos, indentación, operadores incorrectos), pero la estructura y la idea están bien planteadas.
+> **El código está correctamente implementado** con la estructura y la lógica bien planteadas.
 
 ---
 

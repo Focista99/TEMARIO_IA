@@ -8,6 +8,7 @@ class TipCalculator:
     def __init__(self):
         """Initializes the fuzzy tip calculator with membership functions and rules."""
         #DEFINIMOS VARIABLES Y RANGOS
+        # np.arange (no np.arrange) — el nombre correcto de la función de NumPy
         self.quality = ctrl.Antecedent(np.arange(0, 11, 1), "quality")
         self.service = ctrl.Antecedent(np.arange(0, 11, 1), "service")
         self.tip = ctrl.Consequent(np.arange(0, 26, 1), "tip")
@@ -22,6 +23,8 @@ class TipCalculator:
         self.tip["high"] = fuzz.trimf(self.tip.universe, [13, 25, 25])
 
         #DEFINIMOS LAS REGLAS
+        # | en vez de "or" — con objetos difusos hay que usar el operador lógico difuso |
+        # "average" — antes estaba escrito "avarage" (typo)
         rule1 = ctrl.Rule(self.quality["poor"] | self.service["poor"], self.tip["low"])
         rule2 = ctrl.Rule(self.service["average"], self.tip["medium"])
         rule3 = ctrl.Rule(self.quality["good"] | self.service["good"], self.tip["high"])
@@ -38,13 +41,14 @@ class TipCalculator:
         Returns:
             float: Recommended tip percentage.
         """
-        #CREAS UNA SIMULACION
+        # ControlSystemSimulation (no ControlSystem) — este ejecuta el sistema, el otro solo lo define
         sim = ctrl.ControlSystemSimulation(self.ctrl)
         #METES LOS VALORES
         sim.input["quality"] = food_quality
         sim.input["service"] = service_quality
         #MAGIA POTAGIA Y TE DEVUELVE EL TIP
         sim.compute()
+        # sim.output["tip"] con corchetes (no paréntesis) — es un diccionario, no una función
         return sim.output["tip"]
 
     def visualize(self):
