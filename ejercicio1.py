@@ -21,11 +21,11 @@ def bfs_shortest_path(graph, start, destiny):
         actual_node, path = queue.pop(0)
         if actual_node == destiny: 
             return path
-        for neigbour in graph[actual_node]:
-            if neigbour not in visited: 
-                visited.add(neigbour)
-                new_path = path + [neigbour]
-                queue.append((neigbour,new_path))
+        for neighbour in graph[actual_node]:
+            if neighbour not in visited: 
+                visited.add(neighbour)
+                new_path = path + [neighbour]
+                queue.append((neighbour,new_path))
     return None
 
 if __name__ == "__main__": 
