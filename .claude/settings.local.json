@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(gh pr list --head tema_5 --repo Focista99/TEMARIO_IA)"
+    ]
+  }
+}
