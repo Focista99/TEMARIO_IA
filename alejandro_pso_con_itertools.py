@@ -15,25 +15,11 @@ def rastrigin(x):
     return A * n + np.sum(x**2 - A * np.cos(2 * np.pi * x))
 
 if __name__ == '__main__':
-
-    # --------- SIN ITERTOOLS -----------------
-    dimensiones = 2 # o las que quieras/sean
+    dimensiones = 2
     lb = [-32] * dimensiones
     ub = [32] * dimensiones
 
-    best_po, best_val = pso(rastrigin, lb, ub)
-
-    print("PSO sin Itertools")
-    print(f"Mejor posicion: {best_po}")
-    print(f"Mejor Valor: {best_val}")
-
-    # ------------ CON ITERTOOLS ---------------
-
-    dimensiones = 2 # o las que quieras/sean
-    lb = [-32] * dimensiones
-    ub = [32] * dimensiones
-
-    max_iters = 5 # suficientes para tener un comparable
+    max_iters = 5
 
     best_v = 1e100
     best_p = []
@@ -51,14 +37,14 @@ if __name__ == '__main__':
             if best_value < best_v_local:
                 best_v_local = best_value
                 best_p_local = best_pos
-        
+
         avg = np.mean(results)
 
         if avg < best_v:
             best_v = avg
             best_p = best_p_local
-            best_comb = {'swarmsize':s, 'phip': pp, 'phig': pg, 'omega': o}
-    
+            best_comb = {'swarmsize': s, 'phip': pp, 'phig': pg, 'omega': o}
+
     print("PSO con Itertools")
     print(f"Mejor posicion: {best_p}")
     print(f"Mejor Valor: {best_v}")
